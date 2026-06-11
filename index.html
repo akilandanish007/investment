@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Wealth in India | Premium Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToSec(0)"></div>
+        <div class="dot" onclick="scrollToSec(1)"></div>
+        <div class="dot" onclick="scrollToSec(2)"></div>
+        <div class="dot" onclick="scrollToSec(3)"></div>
+        <div class="dot" onclick="scrollToSec(4)"></div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            <div class="modal-content" id="modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="section visible">
+        <div class="container">
+            <h1>Building Wealth <br>in <span style="color:var(--gold)">India</span></h1>
+            <p style="text-align:center; font-size:1.3rem; max-width:700px; margin:0 auto;">
+                A premium, data-backed guide to Mutual Funds, ETFs, smallcase, and PMS. Click on any card or highlighted table cell to reveal detailed explanations.
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. The 4 Vehicles -->
+    <section class="section">
+        <div class="container">
+            <h2>The Core Investment Vehicles</h2>
+            <p style="text-align:center">Understand the structural mechanics behind how your money is invested.</p>
+            <div class="grid">
+                <div class="card" onclick="openModal('passive')">
+                    <div class="icon">🚂</div>
+                    <h3>Passive Index Fund</h3>
+                    <p>The Automated Train. Tracks the market perfectly with minimal fees.</p>
+                    <span class="tag win">Lowest Fees</span>
+                </div>
+                <div class="card" onclick="openModal('active')">
+                    <div class="icon">🚌</div>
+                    <h3>Active Mutual Fund</h3>
+                    <p>The Tourist Bus. Paid human manager trying to beat the market.</p>
+                    <span class="tag lose">High Fees</span>
+                </div>
+                <div class="card" onclick="openModal('etf')">
+                    <div class="icon">🛤️</div>
+                    <h3>Index ETF</h3>
+                    <p>The Toll-Road Train. Trades on the exchange. You pay tolls.</p>
+                    <span class="tag">Exchange Traded</span>
+                </div>
+                <div class="card" onclick="openModal('pms')">
+                    <div class="icon">🏎️</div>
+                    <h3>smallcase & PMS</h3>
+                    <p>The Custom Garage. You own the actual company stocks directly.</p>
+                    <span class="tag">Direct Ownership</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SIP Rankings -->
+    <section class="section">
+        <div class="container">
+            <h2>Monthly SIP Strategy</h2>
+            <p style="text-align:center">When investing monthly, every rupee must be put to work immediately.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>SIP Amount</th>
+                            <th>1st Best Choice</th>
+                            <th>2nd Choice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Small (&lt; ₹10k/mo)</strong></td>
+                            <td class="interactive" onclick="openModal('sip_small')"><strong style="color:var(--green)">Passive Index MF</strong></td>
+                            <td>Active MF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medium (₹10k - ₹1L/mo)</strong></td>
+                            <td class="interactive" onclick="openModal('sip_med')"><strong style="color:var(--green)">Passive Index MF</strong></td>
+                            <td>Active MF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Large (&gt; ₹1L/mo)</strong></td>
+                            <td class="interactive" onclick="openModal('sip_large')"><strong style="color:var(--gold)">Active MF (Small-Cap)</strong></td>
+                            <td>smallcase</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Lump Sum Rankings -->
+    <section class="section">
+        <div class="container">
+            <h2>Lump Sum Strategy</h2>
+            <p style="text-align:center">When deploying massive capital at once, percentage-based fees destroy wealth.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Lump Sum Amount</th>
+                            <th>1st Best Choice</th>
+                            <th>2nd Choice</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Small (&lt; ₹5L)</strong></td>
+                            <td class="interactive" onclick="openModal('lump_small')"><strong style="color:var(--green)">Passive Index MF</strong></td>
+                            <td>Active MF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Medium (₹5L - ₹49L)</strong></td>
+                            <td class="interactive" onclick="openModal('lump_med')"><strong style="color:var(--gold)">Index ETF / smallcase</strong></td>
+                            <td>Active MF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Large (₹50L+)</strong></td>
+                            <td class="interactive" onclick="openModal('lump_large')"><strong style="color:var(--navy)">PMS (Portfolio Management)</strong></td>
+                            <td>smallcase</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Core & Satellite -->
+    <section class="section">
+        <div class="container">
+            <h2>The Master Portfolio</h2>
+            <p style="text-align:center">How institutional family offices structure their wealth.</p>
+            <div style="margin-top:4rem; max-width:800px; margin-left:auto; margin-right:auto;">
+                <div class="strategy-box" style="cursor:pointer" onclick="openModal('core')">
+                    <h3 style="color:var(--navy)">60-70% Core: Passive Index Funds</h3>
+                    <p>Secures guaranteed market-average returns with zero human error and the lowest possible fee drag. Click to learn why Active Large Caps fail.</p>
+                </div>
+                <div class="strategy-box" style="cursor:pointer" onclick="openModal('satellite')">
+                    <h3 style="color:var(--gold)">20-30% Satellite: Active Small/Mid-Cap</h3>
+                    <p>The aggressive growth engine. Click to learn why human managers are actually worth the fee here.</p>
+                </div>
+                <div class="strategy-box" style="cursor:pointer" onclick="openModal('hedge')">
+                    <h3 style="color:var(--green)">5-10% Hedge: Gold / Custom Themes</h3>
+                    <p>Provides stability during market crashes. Click to learn about the Rolling Tax Drag trap.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Content Data (Hidden) -->
+    <script>
+        const details = {
+            passive: {
+                subtitle: "The Automated Train",
+                title: "Why Passive Mutual Funds?",
+                text: "A legally structured trust managed by an AMC. It uses a computer algorithm to mirror a stock market index (like the Nifty 50) identically. The AMC holds the shares; you hold 'fractional units'.",
+                highlight: "Mathematically, 76% to 84% of Active Managers fail to beat this simple, automated approach over 10 years."
+            },
+            active: {
+                subtitle: "The Tourist Bus",
+                title: "Why Active Mutual Funds?",
+                text: "An AMC-managed trust where a highly paid human manager actively picks stocks trying to outperform the benchmark index.",
+                highlight: "You pay a premium 'Expense Ratio' (around 1.5% per year) for their human decision-making. In Large Cap companies, this fee almost guarantees they will lose to the passive index."
+            },
+            etf: {
+                subtitle: "The Toll-Road Train",
+                title: "Why Index ETFs?",
+                text: "Tracks the same index as the Passive Mutual Fund, but trades directly on the stock exchange. You buy ETF units from a stockbroker like a standard company share.",
+                highlight: "They have a slightly lower yearly fee, but you pay 'tolls' every time you trade: Brokerage, STT, Exchange Fees, and GST."
+            },
+            pms: {
+                subtitle: "The Private Chauffeur",
+                title: "Why PMS & smallcase?",
+                text: "You don't pool your money with anyone else. The actual stocks sit directly in your own personal Demat account. smallcase is a blueprint you buy. A PMS is a dedicated luxury manager (₹50 Lakh minimum).",
+                highlight: "Direct ownership gives you voting rights, direct dividends, and the ability to do Tax-Loss Harvesting."
+            },
+            sip_small: {
+                subtitle: "SIP Execution Logic",
+                title: "Why Passive Index MF for Small SIPs?",
+                text: "When investing a small amount monthly (e.g., ₹5,000), every single rupee must compound immediately. ETFs force you to buy whole shares, leaving 'dead cash' in your account. Furthermore, the monthly brokerage and STT taxes on ETFs will destroy your small returns.",
+                highlight: "Mutual Funds issue fractional units. ₹5,000 buys exactly ₹5,000 worth of units down to 3 decimal places. Zero dead cash. Zero monthly transaction fees."
+            },
+            sip_med: {
+                subtitle: "SIP Execution Logic",
+                title: "Why Passive Index MF for Medium SIPs?",
+                text: "Even up to ₹1 Lakh a month, the math remains the same. ETFs incur brokerage fees and STT every single month you buy. Direct stock baskets (like smallcase) charge rebalancing fees.",
+                highlight: "A Direct Index Mutual Fund executes flawlessly with zero monthly transaction costs."
+            },
+            sip_large: {
+                subtitle: "High Capital Execution",
+                title: "Why Active MF / smallcase for Large SIPs?",
+                text: "If you are deploying over ₹1 Lakh monthly, the transaction costs of buying direct stock baskets (smallcase) become negligible relative to your capital size.",
+                highlight: "At this massive scale, you can replace the mutual fund if you want direct stock ownership. However, an MF still remains the most tax-efficient way to automate deployment."
+            },
+            lump_small: {
+                subtitle: "Lump Sum Logic",
+                title: "Why Passive Index MF for Small Lump Sums?",
+                text: "If you deploy ₹5 Lakhs, a 0.2% Expense Ratio is only ₹1,000 a year. That is an incredibly cheap price for professional management, instant diversification, and tax-free internal rebalancing.",
+                highlight: "It is simply not worth the hassle or transaction fees of direct equity (smallcase) at this capital size."
+            },
+            lump_med: {
+                subtitle: "Lump Sum Logic",
+                title: "Why ETF / smallcase for Medium Lump Sums?",
+                text: "As your capital grows, the Mutual Fund 'Expense Ratio' becomes a massive wealth leak. If you put ₹40 Lakhs in an Active MF charging 1.5%, you bleed ₹60,000 EVERY year, regardless of performance.",
+                highlight: "By switching to an ETF (near 0% fees) or smallcase (flat subscription fee), you completely stop this percentage-based wealth bleed. You save lakhs over decades."
+            },
+            lump_large: {
+                subtitle: "Institutional Level",
+                title: "Why PMS for Large Lump Sums?",
+                text: "₹50 Lakhs is the SEBI legal minimum for a Portfolio Management Service. At this scale, an institutional manager trades direct equities exclusively in your personal Demat account.",
+                highlight: "The Superpower: Tax-Loss Harvesting. Because the stocks are in your name, the manager can intentionally sell losing stocks on March 31st to offset taxes on winning stocks, saving you millions. Retail MFs legally cannot do this for you."
+            },
+            core: {
+                subtitle: "The 60-70% Foundation",
+                title: "Why Large Cap Active Funds Fail",
+                text: "In 2018, SEBI made a rule: Large-Cap funds MUST keep 80% of their money in the Top 100 companies. Because these 100 companies (Reliance, HDFC, TCS) are heavily researched globally, there are no secrets. All information is already priced in.",
+                highlight: "Since the Active Manager charges 1.5%, they start 1.5% behind the Index every year. Data shows 76% to 84% of them fail to catch up. Therefore, the core of your portfolio must be a cheap, passive index."
+            },
+            satellite: {
+                subtitle: "The 20-30% Growth Engine",
+                title: "The Mid & Small-Cap Exception",
+                text: "The 400th company in India is highly risky and heavily under-researched. A blind passive index will blindly buy struggling or bankrupt companies just because they exist in the index.",
+                highlight: "Here, a human Active Manager earns their 1.5% fee by doing deep ground-level research, avoiding the garbage, and finding hidden gems. This is the ONLY place Active MFs consistently win."
+            },
+            hedge: {
+                subtitle: "The 5-10% Safety Net",
+                title: "Beware the 'Rolling Tax Drag'",
+                text: "If you use smallcase/direct equity for your aggressive bets, be careful. When an Active MF manager buys and sells stocks inside the fund, it is completely tax-free under SEBI rules.",
+                highlight: "Because you own direct stocks in a smallcase, every time the portfolio 'rebalances', YOU must pay capital gains tax that year. Paying taxes constantly over 20 years acts as a 'rolling tax drag' that destroys compounding."
+            }
+        };
+
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modal-body');
+        const sections = document.querySelectorAll('.section');
+        const dots = document.querySelectorAll('.dot');
+
+        function openModal(id) {
+            const data = details[id];
+            modalBody.innerHTML = `
+                <h3>${data.subtitle}</h3>
+                <h2>${data.title}</h2>
+                <p>${data.text}</p>
+                <div class="modal-highlight">
+                    <p style="color:var(--navy); font-weight:500;">💡 ${data.highlight}</p>
+                </div>
+            `;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Scroll Logic
+        function scrollToSec(index) {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const index = Array.from(sections).indexOf(entry.target);
+                    dots.forEach(d => d.classList.remove('active'));
+                    if(dots[index]) dots[index].classList.add('active');
+                }
+            });
+        }, { threshold: 0.4 });
+
+        sections.forEach(sec => observer.observe(sec));
+    </script>
+</body>
+</html>
